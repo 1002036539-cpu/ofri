@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אתר המתכללת של עפרי מירב</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f3e7e9 45%, #e3eeff 100%);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --border-soft: rgba(148, 163, 184, 0.25);
+      --shadow-soft: 0 10px 25px -5px rgba(100, 116, 139, 0.08), 0 8px 10px -6px rgba(100, 116, 139, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 24px 16px 60px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: #818cf8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(129, 140, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #6366f1;
+      transform: translateY(-1px);
+    }
+
+    /* School Navigation Tabs */
+    .school-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .school-tab {
+      background: var(--card-bg);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .school-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .school-tab.active {
+      border-color: var(--school-accent);
+      background: #ffffff;
+    }
+
+    .school-tab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .school-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #334155;
+    }
+
+    .school-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--school-pastel);
+      color: var(--school-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--school-accent);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Active School Workspace */
+    .workspace {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      border-top: 6px solid var(--active-accent, #a5b4fc);
+    }
+
+    .workspace-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .workspace-title h2 {
+      font-size: 1.5rem;
+      color: #1e293b;
+    }
+
+    .workspace-title span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Month & Week Navigation Bar */
+    .calendar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: var(--active-pastel, #f1f5f9);
+      border-color: var(--active-accent, #94a3b8);
+    }
+
+    .month-select {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .week-range-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--active-dark, #334155);
+      background: var(--active-pastel, #f1f5f9);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Add Task Form */
+    .add-task-card {
+      background: var(--active-pastel, #f8fafc);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 165px 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 860px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-size: 0.92rem;
+      color: #1e293b;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--active-accent, #818cf8);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--active-accent, #818cf8);
+      color: #ffffff;
+    }
+
+    /* Days Sections */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .day-column {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .day-column.is-today {
+      border: 2px solid var(--active-accent, #818cf8);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--active-pastel, #f1f5f9);
+    }
+
+    .day-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .today-tag {
+      font-size: 0.7rem;
+      background: var(--active-accent, #818cf8);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .day-date-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .day-count {
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .task-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid var(--active-accent, #94a3b8);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item.completed {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      border-right-color: #22c55e;
+      opacity: 0.85;
+    }
+
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .task-checkbox {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .task-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1e293b;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .task-date-badge {
+      font-size: 0.74rem;
+      color: #64748b;
+      background: #e2e8f0;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+
+    .task-item.completed .task-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .task-delete {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0 4px;
+      line-height: 1;
+    }
+
+    .task-delete:hover {
+      color: #ef4444;
+    }
+
+    .task-status-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-input {
+      width: 100%;
+      font-size: 0.82rem;
+      padding: 5px 8px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #475569;
+    }
+
+    .status-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--active-accent, #818cf8);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      padding: 16px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #334155;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>אתר המתכללת של עפרי מירב</h1>
+    <p id="todayHeaderText">ניהול משימות שנתי, חודשי ויומי לפי בתי ספר • נשמר אוטומטית בדפדפן</p>
+    <div class="toolbar">
+      <button class="btn btn-secondary" onclick="exportBackup()">💾 ייצוא גיבוי לקובץ</button>
+      <label class="btn btn-secondary" style="cursor:pointer;">
+        📂 שחזור מגיבוי
+        <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+      </label>
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ הדפסה</button>
+    </div>
+  </header>
+
+  <section class="school-tabs" id="schoolTabs"></section>
+
+  <main class="workspace" id="workspace">
+    <div class="workspace-header">
+      <div class="workspace-title">
+        <h2 id="activeSchoolName">נוף צורים</h2>
+        <span id="activeSchoolStats">0 מתוך 0 משימות הושלמו</span>
+      </div>
+    </div>
+
+    <!-- Calendar Month & Week Navigation -->
+    <div class="calendar-nav">
+      <div class="nav-group">
+        <label for="monthSelector" style="font-size:0.85rem; font-weight:700; color:#475569;">חודש:</label>
+        <select id="monthSelector" class="month-select" onchange="onMonthChange(this.value)"></select>
+        <select id="yearSelector" class="month-select" onchange="onYearChange(this.value)"></select>
+      </div>
+
+      <div class="nav-group">
+        <button type="button" class="nav-btn" onclick="shiftWeek(-7)">◀ שבוע קודם</button>
+        <span class="week-range-badge" id="weekRangeLabel">טוען תאריכים...</span>
+        <button type="button" class="nav-btn" onclick="shiftWeek(7)">שבוע הבא ▶</button>
+        <button type="button" class="nav-btn" onclick="goToToday()" style="background:#eef2ff; color:#4f46e5; border-color:#c7d2fe;">היום</button>
+      </div>
+    </div>
+
+    <!-- Add Task Form -->
+    <form class="add-task-card" onsubmit="addTask(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="taskDate">תאריך המשימה</label>
+          <input type="date" id="taskDate" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="taskTitle">תיאור המשימה</label>
+          <input type="text" id="taskTitle" class="form-control" placeholder="לדוגמה: ישיבת צוות / מעקב תלמידים..." required />
+        </div>
+        <div class="form-group">
+          <label for="taskStatus">מצב המשימה / הערות</label>
+          <input type="text" id="taskStatus" class="form-control" placeholder="לדוגמה: בטיפול, ממתין לאישור..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="height: 41px; padding: 0 22px;">+ הוסף משימה</button>
+      </div>
+    </form>
+
+    <!-- View Mode & Status Filters -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">תצוגת זמן:</span>
+        <button class="pill active" data-view="week" onclick="setViewMode('week', this)">שבוע נוכחי (א'-ו')</button>
+        <button class="pill" data-view="month" onclick="setViewMode('month', this)">כל החודש הנבחר</button>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">סטטוס:</span>
+        <button class="pill active" data-filter="all" onclick="setFilter('all', this)">הכל</button>
+        <button class="pill" data-filter="open" onclick="setFilter('open', this)">משימות פתוחות</button>
+        <button class="pill" data-filter="done" onclick="setFilter('done', this)">הושלמו</button>
+      </div>
+    </div>
+
+    <div class="days-grid" id="daysGrid"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const SCHOOLS = [
+    { id: 'nof-tzurim', name: 'נוף צורים', pastel: '#fce7f3', accent: '#ec4899', dark: '#9d174d' },
+    { id: 'keshet', name: 'קשת', pastel: '#e0e7ff', accent: '#6366f1', dark: '#3730a3' },
+    { id: 'dekel', name: 'דקל', pastel: '#dcfce7', accent: '#22c55e', dark: '#166534' },
+    { id: 'hatzav', name: 'חט"ב חצב', pastel: '#fef3c7', accent: '#f59e0b', dark: '#92400e' },
+    { id: 'ramon', name: 'חט"ב רמון', pastel: '#e0f2fe', accent: '#0ea5e9', dark: '#075985' }
+  ];
+
+  const MONTHS_HE = [
+    'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
+    'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'
+  ];
+
+  const DAYS_HE = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
+  const STORAGE_KEY = 'ofri_meirav_coordinator_tasks_v2';
+  const LEGACY_STORAGE_KEY = 'ofri_meirav_coordinator_tasks_v1';
+
+  let activeSchoolId = SCHOOLS[0].id;
+  let currentFilter = 'all';
+  let viewMode = 'week'; // 'week' or 'month'
+  let referenceDate = new Date(); // Tracks the active week/month being viewed
+  let tasks = loadTasks();
+
+  function toISODate(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function parseISODate(isoStr) {
+    const [y, m, d] = isoStr.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function formatShortDate(dateObj) {
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    return `${d}/${m}`;
+  }
+
+  function formatFullDate(dateObj) {
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const y = dateObj.getFullYear();
+    return `${d}/${m}/${y}`;
+  }
+
+  function getSundayOfWeek(dateObj) {
+    const copy = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const dayOfWeek = copy.getDay(); // 0 = Sunday
+    copy.setDate(copy.getDate() - dayOfWeek);
+    return copy;
+  }
+
+  function loadTasks() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+
+      // Migrate legacy tasks without date if present
+      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacy) {
+        const parsedLegacy = JSON.parse(legacy);
+        const sunday = getSundayOfWeek(new Date());
+        const dayMap = {
+          'יום ראשון': 0, 'יום שני': 1, 'יום שלישי': 2,
+          'יום רביעי': 3, 'יום חמישי': 4, 'יום שישי': 5
+        };
+        const migrated = parsedLegacy.map(t => {
+          const offset = dayMap[t.day] ?? 0;
+          const d = new Date(sunday);
+          d.setDate(sunday.getDate() + offset);
+          return { ...t, date: toISODate(d) };
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+      return [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveTasks() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  }
+
+  function initSelectors() {
+    const monthSel = document.getElementById('monthSelector');
+    monthSel.innerHTML = MONTHS_HE.map((m, idx) =>
+      `<option value="${idx}">${m}</option>`
+    ).join('');
+
+    const yearSel = document.getElementById('yearSelector');
+    const currentYear = new Date().getFullYear();
+    let yearsHtml = '';
+    for (let y = currentYear - 1; y <= currentYear + 3; y++) {
+      yearsHtml += `<option value="${y}">${y}</option>`;
+    }
+    yearSel.innerHTML = yearsHtml;
+
+    const today = new Date();
+    document.getElementById('taskDate').value = toISODate(today);
+    document.getElementById('todayHeaderText').textContent =
+      `היום ${DAYS_HE[today.getDay()]}, ${formatFullDate(today)} • נשמר אוטומטית בדפדפן`;
+  }
+
+  function syncCalendarControls() {
+    document.getElementById('monthSelector').value = referenceDate.getMonth();
+    document.getElementById('yearSelector').value = referenceDate.getFullYear();
+
+    const sunday = getSundayOfWeek(referenceDate);
+    const friday = new Date(sunday);
+    friday.setDate(sunday.getDate() + 5);
+
+    document.getElementById('weekRangeLabel').textContent =
+      `שבוע: ${formatShortDate(sunday)} - ${formatShortDate(friday)}`;
+  }
+
+  function onMonthChange(monthIdx) {
+    const newMonth = parseInt(monthIdx, 10);
+    referenceDate = new Date(referenceDate.getFullYear(), newMonth, 1);
+    document.getElementById('taskDate').value = toISODate(referenceDate);
+    renderWorkspace();
+  }
+
+  function onYearChange(yearVal) {
+    const newYear = parseInt(yearVal, 10);
+    referenceDate = new Date(newYear, referenceDate.getMonth(), 1);
+    document.getElementById('taskDate').value = toISODate(referenceDate);
+    renderWorkspace();
+  }
+
+  function shiftWeek(daysOffset) {
+    referenceDate.setDate(referenceDate.getDate() + daysOffset);
+    document.getElementById('taskDate').value = toISODate(referenceDate);
+    renderWorkspace();
+  }
+
+  function goToToday() {
+    referenceDate = new Date();
+    document.getElementById('taskDate').value = toISODate(referenceDate);
+    renderWorkspace();
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  function selectSchool(id) {
+    activeSchoolId = id;
+    render();
+  }
+
+  function setViewMode(mode, btnEl) {
+    viewMode = mode;
+    btnEl.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btnEl.classList.add('active');
+    renderWorkspace();
+  }
+
+  function setFilter(filter, btnEl) {
+    currentFilter = filter;
+    btnEl.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btnEl.classList.add('active');
+    renderWorkspace();
+  }
+
+  function addTask(e) {
+    e.preventDefault();
+    const dateVal = document.getElementById('taskDate').value;
+    const titleInput = document.getElementById('taskTitle');
+    const statusInput = document.getElementById('taskStatus');
+
+    if (!dateVal) return;
+
+    const newTask = {
+      id: Date.now().toString(),
+      schoolId: activeSchoolId,
+      date: dateVal,
+      title: titleInput.value.trim(),
+      status: statusInput.value.trim() || 'ממתין לביצוע',
+      completed: false
+    };
+
+    tasks.push(newTask);
+    saveTasks();
+
+    // Jump view to the added task's date so user sees it immediately
+    referenceDate = parseISODate(dateVal);
+
+    titleInput.value = '';
+    statusInput.value = '';
+    render();
+    showToast('המשימה נוספה ונשמרה בהצלחה');
+  }
+
+  function toggleTask(id) {
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+      task.completed = !task.completed;
+      if (task.completed && task.status === 'ממתין לביצוע') {
+        task.status = 'הושלם';
+      }
+      saveTasks();
+      render();
+    }
+  }
+
+  function updateTaskStatus(id, newStatus) {
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+      task.status = newStatus;
+      saveTasks();
+    }
+  }
+
+  function deleteTask(id) {
+    tasks = tasks.filter(t => t.id !== id);
+    saveTasks();
+    render();
+    showToast('המשימה נמחקה');
+  }
+
+  function renderTabs() {
+    const container = document.getElementById('schoolTabs');
+    container.innerHTML = SCHOOLS.map(school => {
+      const schoolTasks = tasks.filter(t => t.schoolId === school.id);
+      const doneCount = schoolTasks.filter(t => t.completed).length;
+      const total = schoolTasks.length;
+      const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+      const isActive = school.id === activeSchoolId;
+
+      return `
+        <button
+          class="school-tab ${isActive ? 'active' : ''}"
+          style="--school-pastel:${school.pastel}; --school-accent:${school.accent}; --school-dark:${school.dark};"
+          onclick="selectSchool('${school.id}')"
+        >
+          <div class="school-tab-header">
+            <span class="school-name">${school.name}</span>
+            <span class="school-badge">${doneCount}/${total}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function renderTaskCard(task, showDateBadge = false) {
+    const dateObj = parseISODate(task.date);
+    const dateLabel = `${DAYS_HE[dateObj.getDay()]} • ${formatShortDate(dateObj)}`;
+
+    return `
+      <div class="task-item ${task.completed ? 'completed' : ''}">
+        <div class="task-top">
+          <input
+            type="checkbox"
+            class="task-checkbox"
+            ${task.completed ? 'checked' : ''}
+            onchange="toggleTask('${task.id}')"
+            title="סמן כהושלם"
+          />
+          <div style="flex:1;">
+            ${showDateBadge ? `<div class="task-date-badge">${dateLabel}</div>` : ''}
+            <div class="task-title">${escapeHtml(task.title)}</div>
+          </div>
+          <button class="task-delete" onclick="deleteTask('${task.id}')" title="מחק משימה">✕</button>
+        </div>
+        <div class="task-status-row">
+          <input
+            type="text"
+            class="status-input"
+            value="${escapeHtml(task.status)}"
+            onchange="updateTaskStatus('${task.id}', this.value)"
+            placeholder="עדכון מצב משימה..."
+          />
+        </div>
+      </div>
+    `;
+  }
+
+  function renderWorkspace() {
+    syncCalendarControls();
+
+    const school = SCHOOLS.find(s => s.id === activeSchoolId);
+    const workspace = document.getElementById('workspace');
+    workspace.style.setProperty('--active-accent', school.accent);
+    workspace.style.setProperty('--active-pastel', school.pastel);
+    workspace.style.setProperty('--active-dark', school.dark);
+
+    const schoolTasks = tasks.filter(t => t.schoolId === school.id);
+    const doneCount = schoolTasks.filter(t => t.completed).length;
+
+    document.getElementById('activeSchoolName').textContent = school.name;
+    document.getElementById('activeSchoolStats').textContent =
+      `סה"כ הושלמו ${doneCount} מתוך ${schoolTasks.length} משימות בבית ספר זה`;
+
+    const daysGrid = document.getElementById('daysGrid');
+    const todayISO = toISODate(new Date());
+
+    if (viewMode === 'week') {
+      const sunday = getSundayOfWeek(referenceDate);
+      let columnsHtml = '';
+
+      for (let i = 0; i < 6; i++) {
+        const colDate = new Date(sunday);
+        colDate.setDate(sunday.getDate() + i);
+        const colISO = toISODate(colDate);
+        const isToday = colISO === todayISO;
+
+        let dayTasks = schoolTasks.filter(t => t.date === colISO);
+        if (currentFilter === 'open') dayTasks = dayTasks.filter(t => !t.completed);
+        if (currentFilter === 'done') dayTasks = dayTasks.filter(t => t.completed);
+
+        const tasksHtml = dayTasks.length === 0
+          ? `<div class="empty-state">אין משימות בתאריך זה</div>`
+          : dayTasks.map(t => renderTaskCard(t, false)).join('');
+
+        columnsHtml += `
+          <div class="day-column ${isToday ? 'is-today' : ''}">
+            <div class="day-header">
+              <div class="day-title-wrap">
+                <h3>
+                  ${DAYS_HE[i]}
+                  ${isToday ? '<span class="today-tag">היום</span>' : ''}
+                </h3>
+                <span class="day-date-sub">${formatFullDate(colDate)}</span>
+              </div>
+              <span class="day-count">${dayTasks.length}</span>
+            </div>
+            ${tasksHtml}
+          </div>
+        `;
+      }
+      daysGrid.innerHTML = columnsHtml;
+    } else {
+      // Monthly View: group all tasks in the selected month & year
+      const targetYear = referenceDate.getFullYear();
+      const targetMonth = referenceDate.getMonth();
+
+      let monthTasks = schoolTasks.filter(t => {
+        const d = parseISODate(t.date);
+        return d.getFullYear() === targetYear && d.getMonth() === targetMonth;
+      });
+
+      if (currentFilter === 'open') monthTasks = monthTasks.filter(t => !t.completed);
+      if (currentFilter === 'done') monthTasks = monthTasks.filter(t => t.completed);
+
+      monthTasks.sort((a, b) => a.date.localeCompare(b.date));
+
+      const monthTitle = `${MONTHS_HE[targetMonth]} ${targetYear}`;
+      const tasksHtml = monthTasks.length === 0
+        ? `<div class="empty-state">אין משימות רשומות בחודש ${monthTitle}</div>`
+        : monthTasks.map(t => renderTaskCard(t, true)).join('');
+
+      daysGrid.innerHTML = `
+        <div class="day-column" style="grid-column: 1 / -1;">
+          <div class="day-header">
+            <div class="day-title-wrap">
+              <h3>כל המשימות לחודש ${monthTitle}</h3>
+              <span class="day-date-sub">מסודר לפי סדר כרונולוגי</span>
+            </div>
+            <span class="day-count">${monthTasks.length} משימות</span>
+          </div>
+          ${tasksHtml}
+        </div>
+      `;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `גיבוי_משימות_עפרי_מירב_${toISODate(new Date())}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('קובץ הגיבוי הורד למחשב');
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (Array.isArray(imported)) {
+          tasks = imported;
+          saveTasks();
+          render();
+          showToast('הנתונים שוחזרו בהצלחה!');
+        }
+      } catch (err) {
+        alert('שגיאה בקריאת קובץ הגיבוי.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function render() {
+    renderTabs();
+    renderWorkspace();
+  }
+
+  initSelectors();
+  render();
+</script>
+</body>
+</html>
